@@ -214,10 +214,15 @@ const btnRecall = document.getElementById('btn-recall');
 
 if (btnRecall) {
   btnRecall.addEventListener('click', async () => {
+    if (!myActiveTicket) return;
     btnRecall.disabled = true;
     hideAlert();
     try {
-      await Api.request('/api/queue/recall', { method: 'POST' });
+      await Api.request('/api/queue/recall', {
+        method: 'POST',
+        body: JSON.stringify({ ticketId: myActiveTicket.id }),
+      });
+      showAlert('Senha chamada novamente no monitor.', 'success');
       await loadSnapshot();
     } catch (error) {
       showAlert(error.message || 'Não foi possível chamar novamente.', 'error');
