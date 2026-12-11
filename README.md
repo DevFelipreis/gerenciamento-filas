@@ -15,6 +15,9 @@ O **FilaFácil** é uma aplicação web completa para gerenciamento de filas de 
 - [Telas do Sistema](#telas-do-sistema)
 - [Principais Endpoints da API](#principais-endpoints-da-api)
 - [Modelo de Dados](#modelo-de-dados)
+- [Contribuição](#contribuição)
+- [Licença](#licença)
+- [Contato](#contato)
 
 ---
 
@@ -229,7 +232,6 @@ Este projeto está sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) par
 
 ## 📬 Contato
 
-*[**GitHub**](https://github.com/DevFelipreis) | [**Portfólio**](https://lfreistech.vercel.app)
-| [**LinkedIn**](https://linkedin.com/in/lfreistech) | [**E-mail**](mailto:lfreistech@gmail.com)
+[**GitHub**](https://github.com/DevFelipreis) | [**Portfólio**](https://lfreistech.vercel.app) | [**LinkedIn**](https://linkedin.com/in/lfreistech) | [**E-mail**](mailto:lfreistech@gmail.com)
 
 Desenvolvido por **Luiz Felipe Reis**

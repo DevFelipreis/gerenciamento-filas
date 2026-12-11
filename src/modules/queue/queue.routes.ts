@@ -55,4 +55,13 @@ router.post('/:id/no-show', authenticate, authorize('OPERATOR'), async (req, res
   }
 });
 
+router.post('/recall', authenticate, authorize('OPERATOR'), async (req, res, next) => {
+  try {
+    const ticket = await service.recallCurrentTicket(req.user!.companyId, req.user!.sub);
+    res.json({ ticket });
+  } catch (err) {
+    next(err);
+  }
+});
+
 export default router;

@@ -47,7 +47,7 @@ export class ReportsService {
   async generateReport(companyId: string, period: ReportPeriod, operatorId?: string) {
     const startDate = this.getStartDate(period);
 
-    const tickets = await (prisma as any).queueTicket.findMany({
+    const tickets = await prisma.ticket.findMany({
       where: {
         companyId,
         createdAt: { gte: startDate },
@@ -61,15 +61,14 @@ export class ReportsService {
       orderBy: { createdAt: 'desc' },
     });
 
-    const completed = tickets.filter((t: ReportTicket) => t.status === TicketStatus.COMPLETED);
-    const cancelled = tickets.filter((t: ReportTicket) => t.status === TicketStatus.CANCELLED);
-    const priorityCompleted = completed.filter((t: ReportTicket) => t.isPreferential);
-    const normalCompleted = completed.filter((t: ReportTicket) => !t.isPreferential);
+    const completed = tickets.filter((t) => t.status === TicketStatus.COMPLETED);
+    const cancelled = tickets.filter((t) => t.status === TicketStatus.CANCELLED);
+    const priorityCompleted = completed.filter((t) => t.isPreferential);
+    const normalCompleted = completed.filter((t) => !t.isPreferential);
 
-    // Tempo médio de atendimento em segundos
     const durations = completed
-      .filter((t: ReportTicket) => t.startedAt && t.finishedAt)
-      .map((t: ReportTicket) => (t.finishedAt!.getTime() - t.startedAt!.getTime()) / 1000);
+      .filter((t) => t.calledAt && t.finishedAt)
+      .map((t) => (t.finishedAt!.getTime() - t.calledAt!.getTime()) / 1000);
 
     const avgServiceSeconds =
       durations.length > 0
@@ -115,8 +114,8 @@ export class ReportsService {
         if (t.isPreferential) entry.priorityCount++;
         else entry.normalCount++;
 
-        if (t.startedAt && t.finishedAt) {
-          entry.totalSeconds += (t.finishedAt.getTime() - t.startedAt.getTime()) / 1000;
+        if (t.calledAt && t.finishedAt) {
+          entry.totalSeconds += (t.finishedAt.getTime() - t.calledAt.getTime()) / 1000;
           entry.timedCount++;
         }
       } else if (t.status === TicketStatus.CANCELLED) {

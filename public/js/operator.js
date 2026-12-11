@@ -150,3 +150,30 @@ document.getElementById('noShowBtn').addEventListener('click', async () => {
   await loadSnapshot();
   connectSse(`/api/queue/stream?token=${encodeURIComponent(Api.getToken())}`, loadSnapshot);
 })();
+
+const btnRecall = document.getElementById('btn-recall');
+
+if (btnRecall) {
+  btnRecall.addEventListener('click', async () => {
+    btnRecall.disabled = true;
+    try {
+      const response = await fetch('/api/queue/recall', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          // Caso use Bearer token além de cookie:
+          // 'Authorization': `Bearer ${localStorage.getItem('token')}`
+        },
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        alert(data.message || 'Não foi possível chamar novamente.');
+      }
+    } catch (error) {
+      console.error('Erro ao rechamar senha:', error);
+    } finally {
+      btnRecall.disabled = false;
+    }
+  });
+}

@@ -4,6 +4,48 @@ import { prisma } from '../../lib/prisma';
 import { sseHub } from '../realtime/sse.hub';
 
 export class QueueService {
+
+  async recallCurrentTicket(companyId: string, operatorId: string) {
+    const currentTicket = await prisma.ticket.findFirst({
+      where: {
+        companyId,
+        operatorId,
+        status: { in: [TicketStatus.CALLED, TicketStatus.IN_PROGRESS] },
+      },
+      orderBy: { calledAt: 'desc' },
+    });
+
+    if (!currentTicket) {
+      throw new AppError('Nenhuma senha em atendimento para chamar novamente.', 404);
+    }
+
+    const updatedTicket = await prisma.ticket.update({
+      where: { id: currentTicket.id },
+      data: { calledAt: new Date() },
+      include: {
+        company: { select: { slug: true } },
+        operator: {
+          select: { id: true, name: true, counterName: true, jobTitle: true },
+        },
+      },
+    });
+
+    sseHub.broadcast(companyId, 'queue_updated', {
+      reason: 'ticket_recalled',
+      ticketId: updatedTicket.id,
+      calledAt: updatedTicket.calledAt,
+    });
+
+    if (updatedTicket.company?.slug) {
+      sseHub.broadcast(updatedTicket.company.slug, 'queue_updated', {
+        reason: 'ticket_recalled',
+        ticketId: updatedTicket.id,
+        calledAt: updatedTicket.calledAt,
+      });
+    }
+
+    return updatedTicket;
+  }
   /**
    * Calcula o próximo cliente da fila respeitando a regra:
    * A cada 2 atendimentos normais, 1 preferencial é chamado.
@@ -297,3 +339,5 @@ export class QueueService {
     return result;
   }
 }
+
+

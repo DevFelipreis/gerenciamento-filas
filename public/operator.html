@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,9 +8,11 @@
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/dashboard.css" />
 </head>
+
 <body>
   <header class="topbar">
-    <div class="brand">FilaFácil <span id="operatorHeaderInfo" style="font-weight: 500; color: var(--muted); font-size: 0.95rem;"></span></div>
+    <div class="brand">FilaFácil <span id="operatorHeaderInfo"
+        style="font-weight: 500; color: var(--muted); font-size: 0.95rem;"></span></div>
     <div class="nav-actions">
       <a href="#" id="openTotemBtn" target="_blank" class="btn btn-outline">Abrir Totem</a>
       <a href="#" id="openMonitorBtn" target="_blank" class="btn btn-outline">Abrir Monitor</a>
@@ -37,7 +40,8 @@
         <div style="opacity: 0.85; font-size: 0.95rem;">Nenhum cliente em atendimento com você no momento</div>
         <h2 style="margin-top: 6px;">Pronto para chamar o próximo da fila</h2>
         <div class="operator-actions">
-          <button type="button" id="callNextBtn" class="btn btn-success" style="font-size: 1.05rem; padding: 13px 24px;">
+          <button type="button" id="callNextBtn" class="btn btn-success"
+            style="font-size: 1.05rem; padding: 13px 24px;">
             Chamar Próximo e Iniciar Atendimento
           </button>
         </div>
@@ -54,6 +58,9 @@
         <div class="operator-actions">
           <button type="button" id="completeBtn" class="btn btn-success" style="font-size: 1rem; padding: 12px 22px;">
             Concluir Atendimento
+          </button>
+          <button id="btn-recall" type="button" class="btn btn-secondary">
+            🔔 Chamar Novamente
           </button>
           <button type="button" id="noShowBtn" class="btn btn-danger" style="font-size: 1rem; padding: 12px 22px;">
             Cliente Desistiu
@@ -80,4 +87,5 @@
   <script src="/js/sse.js"></script>
   <script src="/js/operator.js"></script>
 </body>
+
 </html>

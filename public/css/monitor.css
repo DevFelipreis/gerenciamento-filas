@@ -82,3 +82,32 @@ body.monitor-body {
   margin-bottom: 10px;
   font-size: 1.15rem;
 }
+
+#btn-enable-sound {
+  position: relative;
+  z-index: 9999;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.now-serving-card {
+  transition: transform 0.25s ease, background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.now-serving-card--alert {
+  background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.75), 0 12px 28px rgba(234, 88, 12, 0.45);
+  animation: callPulse 0.65s ease-in-out 4;
+}
+
+@keyframes callPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.03);
+  }
+}
