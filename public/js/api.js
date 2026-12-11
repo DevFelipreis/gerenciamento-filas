@@ -1,4 +1,10 @@
 const Api = {
+  baseUrl:
+    window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1'
+      ? '' // ou 'http://localhost:3000' se o front rodar separado do back no PC
+      : 'https://gerenciamento-filas.onrender.com',
+
   getToken() {
     return localStorage.getItem('fila_token');
   },
@@ -29,7 +35,9 @@ const Api = {
       headers['Authorization'] = `Bearer ${token}`;
     }
 
-    const res = await fetch(path, {
+    const url = `${this.baseUrl}${path}`;
+
+    const res = await fetch(url, {
       ...options,
       headers,
       credentials: 'include',
