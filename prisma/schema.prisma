@@ -22,6 +22,7 @@ enum TicketStatus {
 
 enum CodePurpose {
   SIGNUP
+  REGISTER_COMPANY
   PASSWORD_RESET
 }
 
