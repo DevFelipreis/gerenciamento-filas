@@ -220,11 +220,16 @@ Contribuições são muito bem-vindas! Se você quiser sugerir melhorias, corrig
 
 ---
 
+
+## 📄 Licença
+
+Este projeto está sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+---
+
 ## 📬 Contato
 
-Desenvolvido por **Luiz Felipe Reis**
+*[**GitHub**](https://github.com/DevFelipreis) | [**Portfólio**](https://lfreistech.vercel.app)
+| [**LinkedIn**](https://linkedin.com/in/lfreistech) | [**E-mail**](mailto:lfreistech@gmail.com)
 
-* **GitHub:** [@DevFelipreis](https://github.com/DevFelipreis)
-* **Portfólio:** [lfreistech.vercel.app](https://lfreistech.vercel.app)
-* **LinkedIn:** [linkedin.com/in/seu-perfil](https://linkedin.com/in/lfreistech)
-* **E-mail:** [seu-email@exemplo.com](mailto:lfreistech@gmail.com)
+Desenvolvido por **Luiz Felipe Reis**
