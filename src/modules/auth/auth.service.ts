@@ -360,7 +360,7 @@ export class AuthService {
   }) {
     await prisma.verificationCode.updateMany({
       where: {
-        targetEmail: params.targetEmail,
+        companyId: params.companyId,
         purpose: params.purpose as never,
         usedAt: null,
       },
@@ -373,7 +373,6 @@ export class AuthService {
     await prisma.verificationCode.create({
       data: {
         companyId: params.companyId,
-        targetEmail: params.targetEmail,
         purpose: params.purpose as never,
         codeHash: hashCode(plainCode),
         expiresAt,
@@ -393,9 +392,18 @@ export class AuthService {
     purpose: VerificationPurpose;
     code: string;
   }) {
+    const company = await prisma.company.findUnique({
+      where: { email: params.targetEmail },
+      select: { id: true },
+    });
+
+    if (!company) {
+      throw new AppError('Código de verificação inválido ou expirado.', 400);
+    }
+
     const record = await prisma.verificationCode.findFirst({
       where: {
-        targetEmail: params.targetEmail,
+        companyId: company.id,
         purpose: params.purpose as never,
         usedAt: null,
         expiresAt: { gt: new Date() },
