@@ -1,3 +1,4 @@
+
 const Api = {
   baseUrl:
     window.location.hostname === 'localhost' ||
@@ -59,8 +60,10 @@ const Api = {
   },
 };
 
-
-
+const user = Api.getUser();
+if (!user) {
+  window.location.href = '/index.html';
+}
 
 let myOperator = null;
 let myActiveTicket = null;
@@ -222,7 +225,7 @@ if (btnRecall) {
         method: 'POST',
         body: JSON.stringify({ ticketId: myActiveTicket.id }),
       });
-      showAlert('Senha chamada novamente no monitor.', 'success');
+      showAlert('Senha chamada novamente.', 'success');
       await loadSnapshot();
     } catch (error) {
       showAlert(error.message || 'Não foi possível chamar novamente.', 'error');
