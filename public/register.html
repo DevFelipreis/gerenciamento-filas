@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro da Empresa — FilaFácil</title>
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+
+<body>
+  <div class="auth-wrapper">
+    <div class="card auth-card wide">
+      <div class="auth-header">
+        <h1>Cadastrar Empresa</h1>
+        <p>Somente empresas podem criar conta. Enviaremos um código de verificação por e-mail.</p>
+      </div>
+
+      <div id="alertBox" class="alert"></div>
+
+      <!-- Etapa 1: Formulário da Empresa -->
+      <form id="registerForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nome da Empresa *</label>
+            <input type="text" id="name" required placeholder="Ex.: Clínica Vida Saúde" />
+          </div>
+          <div class="form-group">
+            <label for="cnpj">CNPJ *</label>
+            <input type="text" id="cnpj" required placeholder="00.000.000/0000-00" maxlength="18" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">E-mail da Empresa (será o domínio) *</label>
+            <input type="email" id="email" required placeholder="contato@empresa.com.br" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Telefone *</label>
+            <input type="tel" id="phone" required placeholder="(11) 99999-9999" maxlength="15" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="industry">Ramo da Empresa *</label>
+            <input type="text" id="industry" required placeholder="Ex.: Clínica, Barbearia, Cartório, Loja" />
+          </div>
+          <div class="form-group">
+            <label for="responsible">Nome do Responsável</label>
+            <input type="text" id="responsible" placeholder="Ex.: Carlos Silva" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">Cidade</label>
+            <input type="text" id="city" placeholder="Ex.: Rio de Janeiro" />
+          </div>
+          <div class="form-group">
+            <label for="state">UF</label>
+            <input type="text" id="state" maxlength="2" placeholder="RJ" style="text-transform: uppercase;" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha do Administrador *</label>
+          <input type="password" id="password" required placeholder="Mínimo 8 caracteres fortes" />
+          <div class="hint">Obrigatório: letra maiúscula, letra minúscula, número e caractere especial.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="registerBtn">
+          Cadastrar e Receber Código por E-mail
+        </button>
+      </form>
+
+      <!-- Etapa 2: Verificação do Código enviado pela Brevo -->
+      <form id="verifyForm" class="hidden">
+        <div class="form-group">
+          <label for="verifyEmail">E-mail Cadastrado</label>
+          <input type="email" id="verifyEmail" readonly />
+        </div>
+
+        <div class="form-group">
+          <label for="code">Código de 6 dígitos enviado para o e-mail</label>
+          <input type="text" id="code" maxlength="6" required placeholder="000000"
+            style="font-size: 1.4rem; letter-spacing: 6px; text-align: center;" />
+        </div>
+
+        <button type="submit" class="btn btn-success btn-block" id="verifyBtn">
+          Validar Código e Ativar Conta
+        </button>
+
+        <button type="button" class="btn btn-outline btn-block" id="resendBtn" style="margin-top: 10px;">
+          Reenviar Código
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <span>Já possui conta ativada? <a href="/index.html">Fazer login</a></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/validators.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+
+</html>

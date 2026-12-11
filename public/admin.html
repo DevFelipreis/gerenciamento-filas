@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel da Empresa (ADM) — FilaFácil</title>
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">FilaFácil <span id="companyNameBadge" style="font-weight: 500; color: var(--muted); font-size: 0.95rem;"></span></div>
+    <div class="nav-actions">
+      <a href="#" id="openTotemBtn" target="_blank" class="btn btn-outline">Abrir Totem (Entrada)</a>
+      <a href="#" id="openMonitorBtn" target="_blank" class="btn btn-outline">Abrir Monitor (TV)</a>
+      <button type="button" id="logoutBtn" class="btn btn-danger">Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alertBox" class="alert"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="overviewTab">Visão Geral & Fila</button>
+      <button class="tab-btn" data-tab="operatorsTab">Operadores</button>
+      <button class="tab-btn" data-tab="reportsTab">Relatórios de Atendimento</button>
+    </div>
+
+    <!-- ABA 1: VISÃO GERAL -->
+    <section id="overviewTab">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Operadores Online</div>
+          <div class="kpi-value" id="kpiOnline">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Em Atendimento Agora</div>
+          <div class="kpi-value" id="kpiInProgress">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Aguardando na Fila</div>
+          <div class="kpi-value" id="kpiWaiting">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Atendidos Hoje</div>
+          <div class="kpi-value" id="kpiCompleted">0</div>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <h3 style="margin-top: 0;">Quem Está Sendo Atendido</h3>
+          <div id="inProgressList"></div>
+
+          <h3 style="margin-top: 24px;">Próximos da Fila (Ordem de Chamada)</h3>
+          <div id="waitingList"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0;">Operadores Logados & Status</h3>
+          <div id="onlineOperatorsList"></div>
+
+          <h3 style="margin-top: 24px;">Últimos Atendidos Hoje</h3>
+          <div id="finishedList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: OPERADORES -->
+    <section id="operatorsTab" class="hidden">
+      <div class="split-grid">
+        <div class="card">
+          <h3 style="margin-top: 0;">Cadastrar Novo Operador</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">
+            O operador entrará no login marcando <strong>"Tenho domínio"</strong> e informando o e-mail da empresa (<strong id="companyDomainHint"></strong>).
+          </p>
+
+          <form id="createOperatorForm">
+            <div class="form-group">
+              <label for="opName">Nome do Operador *</label>
+              <input type="text" id="opName" required placeholder="Ex.: Mariana Costa" />
+            </div>
+
+            <div class="form-group">
+              <label for="opEmail">E-mail Pessoal do Operador *</label>
+              <input type="email" id="opEmail" required placeholder="mariana@gmail.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="opRole">Cargo *</label>
+              <input type="text" id="opRole" required placeholder="Ex.: Atendente, Caixa, Recepcionista, Técnico" />
+            </div>
+
+            <div class="form-group">
+              <label for="opPassword">Senha de Acesso *</label>
+              <input type="password" id="opPassword" required placeholder="Senha forte para o operador" />
+              <div class="hint">Mínimo 8 caracteres, com maiúscula, minúscula, número e símbolo.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Cadastrar Operador</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0;">Equipe Cadastrada</h3>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Cargo</th>
+                  <th>Guichê</th>
+                  <th>Status</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="operatorsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: RELATÓRIOS -->
+    <section id="reportsTab" class="hidden">
+      <div class="card" style="margin-bottom: 20px;">
+        <h3 style="margin-top: 0;">Filtros do Relatório</h3>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="reportPeriod">Período</label>
+            <select id="reportPeriod">
+              <option value="daily">Diário (Hoje)</option>
+              <option value="weekly">Semanal</option>
+              <option value="monthly">Mensal</option>
+              <option value="annual">Anual</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="reportOperator">Operador</label>
+            <select id="reportOperator">
+              <option value="">Todos os Operadores (Geral)</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0; display: flex; align-items: flex-end;">
+            <button type="button" id="generateReportBtn" class="btn btn-primary btn-block">Gerar Relatório</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Concluídos</div>
+          <div class="kpi-value" id="repCompleted">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Preferenciais</div>
+          <div class="kpi-value" id="repPriority">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Normais</div>
+          <div class="kpi-value" id="repNormal">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Desistências</div>
+          <div class="kpi-value" id="repCancelled">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tempo Médio</div>
+          <div class="kpi-value" id="repAvgTime">0s</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top: 0;">Desempenho por Operador</h3>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Operador</th>
+                <th>Cargo</th>
+                <th>Concluídos</th>
+                <th>Preferenciais</th>
+                <th>Normais</th>
+                <th>Desistências</th>
+                <th>Tempo Médio</th>
+              </tr>
+            </thead>
+            <tbody id="reportOperatorsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/validators.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/sse.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

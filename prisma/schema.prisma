@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  OPERATOR
+}
+
+enum TicketStatus {
+  WAITING
+  CALLED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum CodePurpose {
+  SIGNUP
+  PASSWORD_RESET
+}
+
+model Company {
+  id            String   @id @default(uuid())
+  name          String
+  cnpj          String   @unique          // somente dígitos
+  email         String   @unique          // também é o "domínio" dos operadores
+  phone         String
+  industry      String                    // ramo
+  responsible   String                    // nome do responsável
+  city          String
+  state         String   @db.Char(2)
+  timezone      String   @default("America/Sao_Paulo")
+  slug          String   @unique          // usado nas URLs públicas
+  passwordHash  String                    // senha do ADM
+  isVerified    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  // Contador da regra de prioridade (2 normais : 1 preferencial)
+  normalStreak  Int      @default(0)
+
+  operators     Operator[]
+  tickets       Ticket[]
+  codes         VerificationCode[]
+}
+
+model Operator {
+  id            String   @id @default(uuid())
+  companyId     String
+  name          String
+  email         String                    // e-mail pessoal
+  passwordHash  String
+  jobTitle      String                    // cargo (texto livre)
+  isActive      Boolean  @default(true)
+  isOnline      Boolean  @default(false)
+  counterName   String?                   // guichê atual (ex.: "Guichê 01")
+  lastLoginAt   DateTime?
+  createdAt     DateTime @default(now())
+
+  company       Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  tickets       Ticket[]
+
+  @@unique([companyId, email])            // mesmo e-mail pode existir em empresas diferentes
+}
+
+model Ticket {
+  id             String       @id @default(uuid())
+  companyId      String
+  operatorId     String?
+  customerName   String
+  isPreferential Boolean      @default(false)
+  status         TicketStatus @default(WAITING)
+  counterName    String?                  // guichê no momento do atendimento (histórico)
+  createdAt      DateTime     @default(now())   // ordem de chegada
+  calledAt       DateTime?                // início do atendimento
+  finishedAt     DateTime?                // conclusão ou desistência
+
+  company        Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  operator       Operator?    @relation(fields: [operatorId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, status, isPreferential, createdAt])
+  @@index([companyId, finishedAt])
+  @@index([operatorId, finishedAt])
+}
+
+model VerificationCode {
+  id         String      @id @default(uuid())
+  companyId  String
+  purpose    CodePurpose
+  codeHash   String
+  attempts   Int         @default(0)
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime    @default(now())
+
+  company    Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, purpose])
+}

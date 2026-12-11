@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel da Fila — FilaFácil</title>
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/monitor.css" />
+</head>
+
+<body class="monitor-body">
+  <header class="monitor-header">
+    <div>
+      <h1 id="companyTitle">Painel de Atendimento</h1>
+      <span id="companySegment" style="color: #94a3b8; font-size: 0.9rem;"></span>
+    </div>
+    <div id="clockDisplay" style="font-size: 1.5rem; font-weight: 700; color: #93c5fd;"></div>
+  </header>
+
+  <main class="monitor-grid">
+    <section class="monitor-panel">
+      <h2>Em Atendimento Agora</h2>
+      <div id="inProgressMonitor"></div>
+    </section>
+
+    <section class="monitor-panel">
+      <h2>Próximos da Fila (<span id="waitingTotalMonitor">0</span> aguardando)</h2>
+      <div id="waitingMonitor"></div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/sse.js"></script>
+  <script src="/js/monitor.js"></script>
+</body>
+
+</html>

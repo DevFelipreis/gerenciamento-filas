@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — FilaFácil</title>
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+
+<body>
+  <div class="auth-wrapper">
+    <div class="card auth-card">
+      <div class="auth-header">
+        <h1>FilaFácil</h1>
+        <p>Acesse o painel da sua empresa ou estação de atendimento</p>
+      </div>
+
+      <div id="alertBox" class="alert"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="hasDomain" />
+            <span>Tenho domínio (acesso de Operador)</span>
+          </label>
+        </div>
+
+        <div id="domainGroup" class="domain-box hidden">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="domainEmail">E-mail da Empresa (Domínio)</label>
+            <input type="email" id="domainEmail" placeholder="contato@empresa.com.br" />
+            <div class="hint">Informe o e-mail corporativo cadastrado pela empresa.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" id="emailLabel">E-mail da Empresa</label>
+          <input type="email" id="email" required placeholder="empresa@exemplo.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input type="password" id="password" required placeholder="••••••••" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Entrar</button>
+      </form>
+
+      <div class="auth-footer">
+        <a href="/forgot-password.html">Esqueci minha senha</a>
+        <span>Ainda não cadastrou sua empresa? <a href="/register.html">Criar conta da empresa</a></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+
+</html>

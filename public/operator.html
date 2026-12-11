@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estação do Operador — FilaFácil</title>
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">FilaFácil <span id="operatorHeaderInfo" style="font-weight: 500; color: var(--muted); font-size: 0.95rem;"></span></div>
+    <div class="nav-actions">
+      <a href="#" id="openTotemBtn" target="_blank" class="btn btn-outline">Abrir Totem</a>
+      <a href="#" id="openMonitorBtn" target="_blank" class="btn btn-outline">Abrir Monitor</a>
+      <button type="button" id="logoutBtn" class="btn btn-danger">Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alertBox" class="alert"></div>
+
+    <!-- Configuração de Guichê (único dado editável pelo operador) -->
+    <div class="card" style="margin-bottom: 20px;">
+      <form id="deskForm" style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 220px;">
+          <label for="deskInput">Meu Guichê / Mesa de Atendimento</label>
+          <input type="text" id="deskInput" required placeholder="Ex.: Guichê 01, Caixa 02, Sala 3" />
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar Guichê</button>
+      </form>
+    </div>
+
+    <!-- Área Principal de Atendimento do Operador -->
+    <div id="myCurrentServiceCard" class="active-ticket-box">
+      <div id="noActiveService">
+        <div style="opacity: 0.85; font-size: 0.95rem;">Nenhum cliente em atendimento com você no momento</div>
+        <h2 style="margin-top: 6px;">Pronto para chamar o próximo da fila</h2>
+        <div class="operator-actions">
+          <button type="button" id="callNextBtn" class="btn btn-success" style="font-size: 1.05rem; padding: 13px 24px;">
+            Chamar Próximo e Iniciar Atendimento
+          </button>
+        </div>
+      </div>
+
+      <div id="hasActiveService" class="hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <span style="opacity: 0.9; font-weight: 600;">EM ATENDIMENTO AGORA</span>
+          <span id="activeTicketBadge" class="badge" style="background: #fff; color: #1e3a8a;"></span>
+        </div>
+        <h2 id="activeCustomerName" style="margin-top: 8px;">-</h2>
+        <div id="activeTicketMeta" style="opacity: 0.9; font-size: 0.95rem;"></div>
+
+        <div class="operator-actions">
+          <button type="button" id="completeBtn" class="btn btn-success" style="font-size: 1rem; padding: 12px 22px;">
+            Concluir Atendimento
+          </button>
+          <button type="button" id="noShowBtn" class="btn btn-danger" style="font-size: 1rem; padding: 12px 22px;">
+            Cliente Desistiu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visualização da Fila e Atendimentos Simultâneos -->
+    <div class="split-grid">
+      <div class="card">
+        <h3 style="margin-top: 0;">Fila de Espera (<span id="waitingCount">0</span>)</h3>
+        <div id="waitingList"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top: 0;">Em Atendimento na Loja</h3>
+        <div id="inProgressList"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/sse.js"></script>
+  <script src="/js/operator.js"></script>
+</body>
+</html>

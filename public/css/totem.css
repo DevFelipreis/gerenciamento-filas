@@ -1,0 +1,75 @@
+.totem-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+}
+
+.totem-card {
+  width: 100%;
+  max-width: 580px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.totem-card h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.totem-input {
+  font-size: 1.35rem !important;
+  padding: 16px !important;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.priority-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.choice-btn {
+  padding: 18px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #f8fafc;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.choice-btn.selected-normal {
+  border-color: var(--primary);
+  background: #eff6ff;
+  color: var(--primary);
+}
+
+.choice-btn.selected-priority {
+  border-color: var(--priority);
+  background: var(--priority-bg);
+  color: var(--priority);
+}
+
+.ticket-receipt {
+  margin-top: 24px;
+  padding: 22px;
+  border-radius: 14px;
+  background: #f0fdf4;
+  border: 2px dashed #16a34a;
+}
+
+.ticket-number {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #15803d;
+  margin: 6px 0;
+}
