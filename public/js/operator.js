@@ -215,22 +215,12 @@ const btnRecall = document.getElementById('btn-recall');
 if (btnRecall) {
   btnRecall.addEventListener('click', async () => {
     btnRecall.disabled = true;
+    hideAlert();
     try {
-      const response = await fetch('/api/queue/recall', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          // Caso use Bearer token além de cookie:
-          // 'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
-      });
-
-      if (!response.ok) {
-        const data = await response.json();
-        alert(data.message || 'Não foi possível chamar novamente.');
-      }
+      await Api.request('/api/queue/recall', { method: 'POST' });
+      await loadSnapshot();
     } catch (error) {
-      console.error('Erro ao rechamar senha:', error);
+      showAlert(error.message || 'Não foi possível chamar novamente.', 'error');
     } finally {
       btnRecall.disabled = false;
     }

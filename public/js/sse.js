@@ -3,9 +3,12 @@ function connectSse(url, onUpdate) {
   let retries = 0;
   let stopped = false;
 
+  const base = (typeof Api !== 'undefined' && Api.baseUrl) ? Api.baseUrl : '';
+  const resolvedUrl = url.startsWith('http') ? url : `${base}${url}`;
+
   function start() {
     if (stopped) return;
-    source = new EventSource(url);
+    source = new EventSource(resolvedUrl);
 
     source.addEventListener('connected', () => { retries = 0; });
     source.addEventListener('queue_updated', () => onUpdate());
