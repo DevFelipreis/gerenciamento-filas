@@ -62,6 +62,14 @@ function playCallChime() {
   playTone(523.25, now + 0.52, 0.22, 0.45, 'triangle');
   playTone(783.99, now + 0.68, 0.45, 0.48, 'triangle');
 
+  // 3º aviso logo em seguida para chamar atenção na sala
+  playTone(523.25, now + 0.52, 0.22, 0.45, 'triangle');
+  playTone(783.99, now + 0.68, 0.45, 0.48, 'triangle');
+
+  // 4º aviso logo em seguida para chamar atenção na sala
+  playTone(523.25, now + 0.52, 0.22, 0.45, 'triangle');
+  playTone(783.99, now + 0.68, 0.45, 0.48, 'triangle');
+
 }
 
 const btnEnableSound = document.getElementById('btn-enable-sound');
